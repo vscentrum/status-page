@@ -263,6 +263,10 @@ def test_rendered_incidents_match_current_production_state(
             if '#incident_' in reference
         }
         assert actual_embed_links == expected_embed_links
+        embed_html = (build_dir / 'embed' / f'{service}.html').read_text(encoding='utf-8')
+        assert re.findall(r'data-incidents="(\d+)"', embed_html) == [
+            str(len(expected_embed_links))
+        ]
 
 
 def test_rendered_html_has_unique_ids_and_resolvable_references(rendered_sites):

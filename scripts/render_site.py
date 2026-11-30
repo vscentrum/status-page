@@ -39,8 +39,10 @@ def create_service_page(service, current_incidents, planned_maintenance, config,
 def create_embed_page(service, current_incidents, planned_maintenance, config):
     '''Minimal page for a single service, without header, footer or impact
     levels, intended to be embedded in other sites. Sections without incidents
-    are left out; without any incidents, a single message is shown. It is rendered in the embed/ subdirectory, so links are
-    relative to the parent directory.'''
+    are left out; without any incidents, a single message is shown. The
+    data-incidents attribute of the main element holds the number of incidents
+    shown, so embedding sites can hide the page when it is 0. It is rendered in
+    the embed/ subdirectory, so links are relative to the parent directory.'''
     header_names = {'level': '<a href="../index.html#impact-levels">Impact level</a>'}
     section_tmpl = utils.read_template(config['template_dir'] / config['embed_section_template_file'])
     sections = []
@@ -59,6 +61,7 @@ def create_embed_page(service, current_incidents, planned_maintenance, config):
     embed_dir.mkdir(parents=True, exist_ok=True)
     utils.process_template(config['template_dir'] / config['embed_template_file'], embed_dir / f'{service}.html',
                            {'service_name': service_name,
+                            'incident_count': len(current_incidents) + len(planned_maintenance),
                             'sections': '\n'.join(sections)})
 
 

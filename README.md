@@ -171,7 +171,10 @@ maintenance for Tier-2 Brussel." (`embed_no_news_message`).  Example:
 <iframe src="https://status.vscentrum.be/embed/tier2_brussels.html"
         title="Tier-2 Brussel status" style="width: 100%; height: 400px; border: 0;"></iframe>
 ```
-Links on these pages open in a new tab, outside the frame.  The tables use the
+Links on these pages open in a new tab, outside the frame.  The `main` element
+has a `data-incidents` attribute with the number of incidents shown, so an
+embedding site can check for `data-incidents="0"` to hide the page when there
+are no incidents.  The tables use the
 same columns as the overview page (`current_overview_columns` and
 `planned_overview_columns`).
 
