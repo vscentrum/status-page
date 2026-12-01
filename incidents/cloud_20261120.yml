@@ -1,11 +1,14 @@
 meta_data:
   title: Access closed to Tier-1 Cloud OpenNebula platform
   start_date: 2026-11-20 17:21:00
-  end_date:
+  end_date: 2026-12-01 11:20:00
   affected: tier1_cloud
   level: low
   planned: no
 content: >
+  <p>
+  Update: security updates have been performed and the Tier-1 Cloud OpenNebula platform, which is available again to pilot users.
+  </p>
   <p>
   **Important: only pilot users of the new Tier-1 Cloud OpenNebula platform are affected.**
 
