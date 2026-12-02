@@ -22,6 +22,7 @@ planned_overview_columns:
 embed_services:
     - tier1_compute
     - tier2_brussels
+    - tier2_antwerp
 embed_template_file: embed_tmpl.html
 embed_section_template_file: embed_section_tmpl.txt
 embed_no_news_template_file: embed_no_news_tmpl.txt
