@@ -1,0 +1,14 @@
+meta_data:
+  title: Possible Lustre performance drop during short maintenance
+  start_date: 2026-12-08 12:15:00
+  end_date: 2026-12-08 14:15:00
+  affected: tier2_leuven
+  level: medium
+  planned: no
+content: >
+
+  <p>
+  [2026-12-08 12:15] A short Lustre maintenance needs to be performed,
+  which may temporarily make the Lustre filesystem less responsive.
+  </p>
+
