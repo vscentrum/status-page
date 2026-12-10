@@ -373,6 +373,21 @@ thead th a,
     border-color: var(--accent);
 }
 
+/* pages in embed/, shown in an iframe on other sites: no background or
+   margins around the cards */
+body.embed {
+    background: transparent;
+}
+
+.embed .page-content {
+    width: 100%;
+    padding: 0;
+}
+
+.embed .status-section:first-child {
+    margin-top: 0;
+}
+
 @media (max-width: 600px) {
     .navigation {
         grid-template-columns: repeat(2, minmax(0, 1fr));
