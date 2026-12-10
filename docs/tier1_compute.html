@@ -31,7 +31,50 @@
             </section>
             <section class="status-section" aria-labelledby="planned-heading">
                 <h2 id="planned-heading">Planned maintenance</h2>
-                <p>No maintenance planned currently.</p>
+                <article class="incident" id="incident_sofia_20270114">
+<h3>Tier-1 sofia - planned data center maintenance</h3>
+
+<table class="incident-meta">
+    <tr>
+        <th scope="row">Start:</th>
+        <td>2027-01-14 07:00:00</td>
+    </tr>
+    <tr>
+        <th scope="row">End:</th>
+        <td>2027-01-14 19:00:00</td>
+    </tr>
+    <tr>
+        <th scope="row">Updated:</th>
+        <td>2026-12-10 12:57:35</td>
+    </tr>
+    <tr>
+        <th scope="row">Type:</th>
+        <td>Planned</td>
+    </tr>
+    <tr>
+        <th scope="row"><a href="index.html#impact-levels">Impact level</a>:</th>
+        <td><span class="level level-high">high</span></td>
+    </tr>
+</table>
+
+<div class="incident-description">
+<p>The data center hosting Tier-1 <strong>sofia</strong> will carry out high and low voltage
+power maintenance on 14 January from 07:00 until 19:00. This operation
+requires the shutdown of most compute nodes of <strong>sofia</strong>, specifically
+partitions <code>zen5_dense</code>, <code>zen5_himem</code> and <code>zen4_h200</code>.</p>
+<p>A reservation will be put in place to ensure that no jobs are running at the
+time of shutdown. Queued jobs will stay in the queue and will be automatically
+launched as soon as the cluster is back online.</p>
+<p>The login nodes and the <code>zen5_vis</code> partition will remain available during the
+maintenance. The following services will stay operational:</p>
+<ul>
+<li>OnDemand web portal for visualization and login nodes</li>
+<li>SSH terminal interface on login nodes</li>
+<li>Globus service</li>
+</ul>
+</div>
+</article>
+
             </section>
         </main>
         <footer class="site-footer">
@@ -51,7 +94,7 @@
             <a href="tier2_gent.html">Tier-2 Gent</a>
             <a href="tier2_leuven.html">Tier-2 Leuven</a>
         </p>
-        <p class="generated-at">This page was last updated at <time datetime="2026-12-10T12:08:09+01:00">2026-12-10 12:08:09 CET</time></p>
+        <p class="generated-at">This page was last updated at <time datetime="2026-12-10T13:03:21+01:00">2026-12-10 13:03:21 CET</time></p>
         </nav>
         </footer>
         

@@ -10,10 +10,30 @@
 	</head>
     <body class="embed">
         <!-- data-incidents: number of incidents shown, 0 if there are none (used by embedding sites) -->
-        <main class="page-content" data-incidents="0">
-            <section class="status-section">
-                <div class="table-region">
-                    <p>No current incidents or planned maintenance for Tier-1 Compute.</p>
+        <main class="page-content" data-incidents="1">
+            <section class="status-section" aria-labelledby="planned-heading">
+                <h2 id="planned-heading">Planned maintenance</h2>
+                <div class="table-region" role="region" aria-label="Planned maintenance" tabindex="0">
+                    <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Start Date</th>
+      <th>End Date</th>
+      <th>Affected</th>
+      <th>Title</th>
+      <th><a href="../index.html#impact-levels">Impact level</a></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2027-01-14 07:00:00</td>
+      <td>2027-01-14 19:00:00</td>
+      <td>Tier-1 Compute</td>
+      <td><a href="../tier1_compute.html#incident_sofia_20270114">Tier-1 sofia - planned data center maintenance</a></td>
+      <td><span class="level level-high">high</span></td>
+    </tr>
+  </tbody>
+</table>
                 </div>
             </section>
 
