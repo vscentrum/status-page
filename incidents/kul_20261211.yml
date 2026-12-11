@@ -9,6 +9,7 @@ content: >
 
   <p>
   [update 2026-12-12 18:00] The underlying issue is identified. We're currently implementing a permanent fix. In the meantime, irods and portal connections can be dropped at any moment.
+  
   [2026-12-12 14:10] Tier-1 Data is temporarily unavailable.
   </p>
 
