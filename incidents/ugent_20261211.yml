@@ -1,0 +1,14 @@
+meta_data:
+  title: Security shutdown of access to HPC-UGent Tier-2 systems
+  start_date: 2026-12-11 12:00:00
+  end_date:
+  affected: tier2_gent
+  level: high
+  planned: no
+content: >
+  <p>
+  A recently disclosed critical security vulnerability has forced us to close off access to the HPC-UGent Tier-2 login nodes and web portal for security reasons.
+  </p>
+  <p>
+  We will do what we can to deploy a fix and restore access ASAP.
+  </p>
