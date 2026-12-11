@@ -10,7 +10,33 @@
 	</head>
     <body class="embed">
         <!-- data-incidents: number of incidents shown, 0 if there are none (used by embedding sites) -->
-        <main class="page-content" data-incidents="1">
+        <main class="page-content" data-incidents="2">
+            <section class="status-section" aria-labelledby="current-heading">
+                <h2 id="current-heading">Current incidents</h2>
+                <div class="table-region" role="region" aria-label="Current incidents" tabindex="0">
+                    <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>End Date</th>
+      <th>Updated</th>
+      <th>Affected</th>
+      <th>Title</th>
+      <th><a href="../index.html#impact-levels">Impact level</a></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Unknown</td>
+      <td>2026-12-11 12:34:44</td>
+      <td>Tier-1 Compute</td>
+      <td><a href="../tier1_compute.html#incident_hortense_20261211">Security shutdown of access to Tier1 Hortense</a></td>
+      <td><span class="level level-high">high</span></td>
+    </tr>
+  </tbody>
+</table>
+                </div>
+            </section>
+
             <section class="status-section" aria-labelledby="planned-heading">
                 <h2 id="planned-heading">Planned maintenance</h2>
                 <div class="table-region" role="region" aria-label="Planned maintenance" tabindex="0">
