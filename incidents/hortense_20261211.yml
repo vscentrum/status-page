@@ -1,0 +1,14 @@
+meta_data:
+  title: Security shutdown of access to Tier1 Hortense
+  start_date: 2026-12-11 12:00:00
+  end_date: 
+  affected: tier1_compute
+  level: high
+  planned: no
+content: >
+  <p>
+  A recently disclosed security vulnerability has forced us to close off access to the VSC Tier-1 Hortense login nodes and web portal.
+  </p>
+  <p>
+  We will do what we can to deploy a fix and restore access ASAP.
+  </p>
