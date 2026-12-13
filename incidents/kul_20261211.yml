@@ -1,15 +1,17 @@
 meta_data:
   title: Tier-1 Data not available
   start_date: 2026-12-11 14:10:00
-  end_date: 
+  end_date: 2026-12-11 19:55:00
   affected: tier1_data
   level: high
   planned: no
 content: >
 
   <p>
-  [update 2026-12-12 18:00] The underlying issue is identified. We're currently implementing a permanent fix. In the meantime, irods and portal connections can be dropped at any moment.
+  [update 2026-12-11 19:55] operations are back to normal.
+
+  [update 2026-12-11 18:00] The underlying issue is identified. We're currently implementing a permanent fix. In the meantime, irods and portal connections can be dropped at any moment.
   
-  [2026-12-12 14:10] Tier-1 Data is temporarily unavailable.
+  [2026-12-11 14:10] Tier-1 Data is temporarily unavailable.
   </p>
 
