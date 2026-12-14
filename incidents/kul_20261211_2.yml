@@ -8,6 +8,11 @@ meta_data:
 content: >
 
   <p>
+  [Update 2026-12-14 16:30] Most wICE nodes (except the P100 and V100 GPU nodes)
+  are now also back in production
+  </p>
+
+  <p>
   [Update 2026-12-14 15:45] Tier-2 login has been re-enabled. Note, however,
   that two Icelake nodes are temporarily used as login nodes and not the usual
   four Skylake nodes.
