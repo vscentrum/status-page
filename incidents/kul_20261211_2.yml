@@ -8,6 +8,12 @@ meta_data:
 content: >
 
   <p>
+  [Update 2026-12-14 15:45] Tier-2 login has been re-enabled. Note, however,
+  that two Icelake nodes are temporarily used as login nodes and not the usual
+  four Skylake nodes.
+  </p>
+
+  <p>
   [Update 2026-12-14 15:25] Mindwell has now been released and most wICE nodes will soon follow.
   Note that the login nodes are not yet available.
   </p>
