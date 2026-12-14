@@ -8,7 +8,10 @@ meta_data:
 content: >
 
   <p>
-  [update 2026-12-13 11:11] We are currently testing the new deployed image on the cluster.
+  [Update 2026-12-14 15:25] Mindwell has now been released and most wICE nodes will soon follow.
+  Note that the login nodes are not yet available.
+
+  [Update 2026-12-13 11:11] We are currently testing the new OS image on the cluster with Rocky Linux 9.9.
   
   [2026-12-08 15:00]   Access to the system has been temporarily suspended due to urgent maintenance activities.
   All connections to the cluster have been closed and no new jobs will start during this period. Running jobs are
