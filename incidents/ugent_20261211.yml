@@ -20,3 +20,9 @@ content: >
   <p>
   We hope to reenable access to the Tier2 systems before the end of this week.
   </p>
+  <p>
+  <strong>Update 2026-12-17 11:00:00</strong><br/>
+  We are close to putting a solution in place for the original security vulnerabilities.
+  Unfortunately, a new critical security vulnerability has been disclosed that also affects the HPC-UGent Tier-2 systems.
+  We will do what we can to also mitigate this and restore access as soon as possible.
+  </p>
