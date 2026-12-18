@@ -1,7 +1,7 @@
 meta_data:
-  title: Security shutdown of access to Tier1 Hortense
+  title: Security shutdown of access to Tier1 Hortense - resolved
   start_date: 2026-12-11 12:00:00
-  end_date: 
+  end_date: 2026-12-18 16:00:00
   affected: tier1_compute
   level: high
   planned: no
@@ -21,8 +21,13 @@ content: >
   We hope to reenable access to Tier1 Hortense before the end of this week.
   </p>
   <p>
-  <strong>Update 2026-12-17 11:00:00</strong><br/>
+  Update 2026-12-17 11:00:00<br/>
   We are close to putting a solution in place for the original security vulnerabilities.
   Unfortunately, a new critical security vulnerability has been disclosed that also affects Tier1 Hortense.
   We will do what we can to also mitigate this and restore access as soon as possible.
+  </p>
+  <p>
+  <strong>Update 2026-12-18 18:00:00</strong><br/>
+  All critical security vulnerabilities were mitigated.
+  Access to the login nodes and web portal of Tier-1 Hortense has now been fully restored.
   </p>
