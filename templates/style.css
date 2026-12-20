@@ -157,7 +157,8 @@ h4 {
     overflow-x: auto;
 }
 
-.table-region > p {
+.table-region > p,
+.incident-list > p {
     margin: 0;
     color: var(--muted);
 }
@@ -200,6 +201,109 @@ tbody tr:last-child > * {
     font-weight: 500;
 }
 
+/* overview page: rows that look like a table and expand to show the details */
+.visually-hidden,
+.cell-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.incident-columns,
+.incident-row > summary {
+    position: relative;
+    display: flex;
+    gap: 0.35rem 1rem;
+    padding: 0.45rem 0.65rem 0.45rem 1.9rem;
+    font-size: 0.9rem;
+}
+
+.incident-columns {
+    background: #f4f4f4;
+    border-bottom: 1px solid var(--border);
+    font-weight: 500;
+}
+
+.incident-row {
+    border-bottom: 1px solid var(--border);
+}
+
+.incident-row:last-child {
+    border-bottom: 0;
+}
+
+.incident-row:nth-child(odd) > summary {
+    background: #fafafa;
+}
+
+.incident-row > summary {
+    cursor: pointer;
+    list-style: none;
+}
+
+.incident-row > summary::-webkit-details-marker {
+    display: none;
+}
+
+.incident-row > summary:hover,
+.incident-row[open] > summary {
+    background: #fff5e8;
+}
+
+.incident-row > summary:focus-visible {
+    outline-offset: -3px;
+}
+
+/* arrow that points down when the row is expanded */
+.incident-row > summary::before {
+    content: "";
+    position: absolute;
+    top: 0.95rem;
+    left: 0.75rem;
+    width: 0.4rem;
+    height: 0.4rem;
+    border: solid var(--link);
+    border-width: 0 2px 2px 0;
+    transform: rotate(-45deg);
+}
+
+.incident-row[open] > summary::before {
+    transform: rotate(45deg);
+}
+
+.cell {
+    flex: 0 0 9rem;
+    min-width: 0;
+}
+
+.cell-title {
+    flex: 1 1 0;
+    overflow-wrap: anywhere;
+}
+
+.cell-level {
+    flex-basis: 5.5rem;
+}
+
+.incident-row .cell-title {
+    color: var(--link);
+    font-weight: 500;
+}
+
+.incident-details {
+    padding-left: 0.9rem;
+    border-top: 1px solid var(--border);
+}
+
+.incident-link {
+    margin: 0;
+    padding: 0 1rem 1rem;
+    font-size: 0.9rem;
+}
+
 .level {
     display: inline-block;
     min-width: 4.5rem;
@@ -232,6 +336,7 @@ tbody tr:last-child > * {
 }
 
 thead th a,
+.incident-columns a,
 .incident-level a {
     color: inherit;
     text-decoration-style: dotted;
@@ -439,6 +544,36 @@ body.embed {
 
 .embed .status-section:first-child {
     margin-top: 0;
+}
+
+@media (max-width: 800px) {
+    .incident-columns {
+        display: none;
+    }
+
+    .incident-row > summary {
+        flex-wrap: wrap;
+    }
+
+    .cell-title {
+        flex: 1 0 100%;
+        order: -1;
+        font-size: 1rem;
+    }
+
+    .cell:not(.cell-title) > .cell-label {
+        position: static;
+        display: block;
+        width: auto;
+        height: auto;
+        clip-path: none;
+        color: var(--muted);
+        font-size: 0.8rem;
+    }
+
+    .incident-details {
+        padding-left: 0;
+    }
 }
 
 @media (max-width: 600px) {

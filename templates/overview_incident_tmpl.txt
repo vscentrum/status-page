@@ -1,0 +1,14 @@
+<details class="incident-row">
+<summary>
+{cells}
+</summary>
+<div class="incident-details">
+<dl class="incident-meta">
+{meta}
+</dl>
+<div class="incident-description">
+{description}
+</div>
+<p class="incident-link"><a href="{href}">Open on the {affected} page &rarr;</a></p>
+</div>
+</details>
