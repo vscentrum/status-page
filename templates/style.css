@@ -153,10 +153,6 @@ h4 {
     color: var(--muted);
 }
 
-.incident-description > h4:first-child {
-    margin-top: 0;
-}
-
 .table-region {
     overflow-x: auto;
 }
@@ -236,7 +232,7 @@ tbody tr:last-child > * {
 }
 
 thead th a,
-.incident-meta th a {
+.incident-level a {
     color: inherit;
     text-decoration-style: dotted;
 }
@@ -278,36 +274,87 @@ thead th a,
 
 .incident {
     scroll-margin-top: 1.5rem;
+    border: 1px solid #c9c9c9;
+    border-radius: 6px;
+    overflow: hidden;
 }
 
 .incident + .incident {
-    margin-top: 1rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border);
+    margin-top: 1.5rem;
 }
 
 .incident:target {
-    border-left: 3px solid var(--accent);
-    padding-left: 1rem;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent);
+}
+
+.incident-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.4rem 1.5rem;
+    padding: 0.7rem 1rem;
+    background: #f4f4f4;
+    border-bottom: 1px solid var(--border);
+}
+
+.incident-header h3 {
+    flex: 1 1 20rem;
+    margin: 0;
+    font-size: 1.2rem;
+    overflow-wrap: anywhere;
+}
+
+.incident-level {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.875rem;
+}
+
+.incident-level .level {
+    margin-left: 0.35rem;
 }
 
 .incident-meta {
-    width: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 0;
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
 }
 
-.incident-meta th,
-.incident-meta td {
-    padding: 0.1rem 0.75rem 0.1rem 0;
-    border: 0;
+.incident-meta > div {
+    min-width: 9rem;
 }
 
-.incident-meta th {
+.incident-meta dt {
     color: var(--muted);
-    font-weight: 500;
+    font-size: 0.8rem;
+}
+
+.incident-meta dd {
+    margin: 0;
 }
 
 .incident-description {
+    padding: 0.9rem 1rem 1rem;
     overflow-wrap: anywhere;
+}
+
+/* headings in a description stay below the incident title, whatever their
+   level */
+.incident-description :is(h1, h2, h3, h4, h5, h6) {
+    margin: 1.1rem 0 0.25rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+.incident-description > :first-child {
+    margin-top: 0;
 }
 
 .incident-description b,
@@ -316,7 +363,7 @@ thead th a,
 }
 
 .incident-description p {
-    margin: 1.0rem 0;
+    margin: 1rem 0;
 }
 
 .incident-description > :last-child {
