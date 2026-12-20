@@ -16,7 +16,7 @@
 
 :root {
     color-scheme: light;
-    --accent: #f7941d;
+    --accent: #d96522;
     --link: #984510;
     --text: #242424;
     --muted: #595959;
@@ -221,7 +221,7 @@ tbody tr:last-child > * {
 
 .level-medium {
     background: #fff5e8;
-    border-color: var(--accent);
+    border-color: #f7941d;
     color: var(--link);
 }
 
@@ -281,6 +281,10 @@ thead th a,
 
 .incident + .incident {
     margin-top: 1.5rem;
+}
+
+.incident:target {
+    border-color: var(--accent);
 }
 
 .incident-header {
