@@ -1,7 +1,6 @@
 <article class="incident" id="{id}">
 <header class="incident-header">
 <h3>{title}</h3>
-<p class="incident-level"><a href="index.html#impact-levels">Impact level</a> <span class="level level-{level}">{level}</span></p>
 </header>
 
 <dl class="incident-meta">
@@ -20,6 +19,10 @@
     <div>
         <dt>Type</dt>
         <dd>{type}</dd>
+    </div>
+    <div class="incident-level">
+        <dt><a href="index.html#impact-levels">Impact level</a></dt>
+        <dd><span class="level level-{level}">{level}</span></dd>
     </div>
 </dl>
 

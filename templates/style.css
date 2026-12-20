@@ -288,11 +288,6 @@ thead th a,
 }
 
 .incident-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0.4rem 1.5rem;
     padding: 0.7rem 1rem;
     background: #f4f4f4;
     border-bottom: 1px solid var(--border);
@@ -304,20 +299,9 @@ thead th a,
 }
 
 .incident-header h3 {
-    flex: 1 1 20rem;
     margin: 0;
     font-size: 1.2rem;
     overflow-wrap: anywhere;
-}
-
-.incident-level {
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.875rem;
-}
-
-.incident-level .level {
-    margin-left: 0.35rem;
 }
 
 .incident-meta {
@@ -332,6 +316,11 @@ thead th a,
 
 .incident-meta > div {
     min-width: 9rem;
+}
+
+.incident-meta > .incident-level {
+    min-width: 0;
+    margin-left: auto;
 }
 
 .incident-meta dt {
@@ -379,11 +368,20 @@ thead th a,
     height: auto;
 }
 
+.incident-description :not(pre) > code,
+.incident-description pre {
+    background: #ececec;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+.incident-description :not(pre) > code {
+    padding: 0.1rem 0.35rem;
+}
+
 .incident-description pre {
     overflow-x: auto;
     padding: 0.6rem 0.75rem;
-    background: var(--background);
-    border-radius: 4px;
 }
 
 .site-footer {
@@ -466,6 +464,10 @@ body.embed {
 
     .status-section {
         padding: 0.85rem;
+    }
+
+    .incident-meta > .incident-level {
+        margin-left: 0;
     }
 
     th,
