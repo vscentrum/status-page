@@ -283,11 +283,6 @@ thead th a,
     margin-top: 1.5rem;
 }
 
-.incident:target {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 2px var(--accent);
-}
-
 .incident-header {
     display: flex;
     flex-wrap: wrap;
@@ -297,6 +292,11 @@ thead th a,
     padding: 0.7rem 1rem;
     background: #f4f4f4;
     border-bottom: 1px solid var(--border);
+}
+
+/* same color as a hovered row in the overview tables */
+.incident:target .incident-header {
+    background: #fff5e8;
 }
 
 .incident-header h3 {
