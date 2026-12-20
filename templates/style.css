@@ -236,9 +236,9 @@ tbody tr:last-child > * {
 }
 
 /* an expanded row looks like the selected card on a service page; the negative
-   margin makes up for the border, so the columns stay aligned */
+   margins make up for the border, so the row doesn't move when it expands */
 .incident-row[open] {
-    margin: 0.75rem -1px;
+    margin: -1px -1px 0.75rem;
     border: 1px solid var(--accent);
     border-radius: 6px;
     overflow: hidden;
@@ -284,6 +284,7 @@ tbody tr:last-child > * {
 }
 
 .incident-row[open] > summary::before {
+    top: 0.8rem;
     transform: rotate(45deg);
 }
 
