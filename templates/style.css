@@ -238,6 +238,8 @@ tbody tr:last-child > * {
 /* an expanded row looks like the selected card on a service page; the negative
    margins make up for the border, so the row doesn't move when it expands */
 .incident-row[open] {
+    /* keep the top border in front of the line below the column names */
+    position: relative;
     margin: -1px -1px 0.75rem;
     border: 1px solid var(--accent);
     border-radius: 6px;
