@@ -235,6 +235,19 @@ tbody tr:last-child > * {
     border-bottom: 0;
 }
 
+/* an expanded row looks like the selected card on a service page; the negative
+   margin makes up for the border, so the columns stay aligned */
+.incident-row[open] {
+    margin: 0.75rem -1px;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.incident-row[open]:last-child {
+    margin-bottom: 0;
+}
+
 .incident-row:nth-child(odd) > summary {
     background: #fafafa;
 }
@@ -294,13 +307,18 @@ tbody tr:last-child > * {
 }
 
 .incident-details {
-    padding-left: 0.9rem;
     border-top: 1px solid var(--border);
+}
+
+/* align the details with the text of the row */
+.incident-row .incident-details > * {
+    padding-left: 1.9rem;
 }
 
 .incident-link {
     margin: 0;
-    padding: 0 1rem 1rem;
+    padding-block: 0 1rem;
+    padding-right: 1rem;
     font-size: 0.9rem;
 }
 
@@ -569,10 +587,6 @@ body.embed {
         clip-path: none;
         color: var(--muted);
         font-size: 0.8rem;
-    }
-
-    .incident-details {
-        padding-left: 0;
     }
 }
 
