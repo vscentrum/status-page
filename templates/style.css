@@ -380,7 +380,7 @@ thead th a,
     border-radius: 6px;
     color: #1f6f3f;
     font-family: ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace;
-    font-size-adjust: 0.4;
+    font-size-adjust: 0.5;
 }
 
 .incident-description pre {
