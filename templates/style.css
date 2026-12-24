@@ -377,6 +377,10 @@ thead th a,
 
 .incident-description :not(pre) > code {
     padding: 0.1rem 0.35rem;
+    border-radius: 6px;
+    color: #1f6f3f;
+    font-family: ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace;
+    font-size-adjust: 0.4;
 }
 
 .incident-description pre {
