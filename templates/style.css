@@ -246,6 +246,10 @@ tbody tr:last-child > * {
     overflow: hidden;
 }
 
+.incident-row[open] > summary {
+    font-weight: 500;
+}
+
 .incident-row[open]:last-child {
     margin-bottom: 0;
 }
