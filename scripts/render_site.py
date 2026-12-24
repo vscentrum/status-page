@@ -13,12 +13,15 @@ from zoneinfo import ZoneInfo
 
 
 def create_overview_page(current_incidents, planned_maintenance, config, generated_at):
-    current_table = utils.dataframe_to_html_table(current_incidents[config['current_overview_columns']], config['no_news_message_incidents'])
-    planned_table = utils.dataframe_to_html_table(planned_maintenance[config['planned_overview_columns']], config['no_news_message_maintenance'])
+    incident_tmpl = utils.read_template(config['template_dir'] / config['overview_incident_template_file'])
+    current_list = utils.dataframe_to_html_details(current_incidents, config['current_overview_columns'], incident_tmpl,
+                                                   config['no_news_message_incidents'], config['affected_display_names'])
+    planned_list = utils.dataframe_to_html_details(planned_maintenance, config['planned_overview_columns'], incident_tmpl,
+                                                   config['no_news_message_maintenance'], config['affected_display_names'])
     config['build_dir'].mkdir(exist_ok=True)
     utils.process_template(config['template_dir'] / 'index.html', config['build_dir'] / 'index.html',
-                           {'overview_table_current': current_table,
-                            'overview_table_planned': planned_table,
+                           {'overview_current': current_list,
+                            'overview_planned': planned_list,
                             'generated_at_iso': generated_at.isoformat(),
                             'generated_at': generated_at.strftime('%Y-%m-%d %H:%M:%S %Z')})
 
@@ -108,15 +111,11 @@ def main():
 
     current_incidents = utils.select_current_incidents(incidents,
                                                        date=now)
-    index_current_incidents = utils.display_affected(
-        utils.add_href(current_incidents), config['affected_display_names'])
     planned_maintenance = utils.select_planned_maintenance(incidents,
                                                            date=now)
-    index_planned_maintenance = utils.display_affected(
-        utils.add_href(planned_maintenance), config['affected_display_names'])
 
-    create_overview_page(current_incidents=index_current_incidents,
-                         planned_maintenance=index_planned_maintenance,
+    create_overview_page(current_incidents=current_incidents,
+                         planned_maintenance=planned_maintenance,
                          config=config,
                          generated_at=generated_at)
 
