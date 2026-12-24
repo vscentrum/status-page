@@ -1,28 +1,30 @@
 <article class="incident" id="{id}">
+<header class="incident-header">
 <h3>{title}</h3>
+</header>
 
-<table class="incident-meta">
-    <tr>
-        <th scope="row">Start:</th>
-        <td>{start_date}</td>
-    </tr>
-    <tr>
-        <th scope="row">End:</th>
-        <td>{end_date}</td>
-    </tr>
-    <tr>
-        <th scope="row">Updated:</th>
-        <td>{updated}</td>
-    </tr>
-    <tr>
-        <th scope="row">Type:</th>
-        <td>{type}</td>
-    </tr>
-    <tr>
-        <th scope="row"><a href="index.html#impact-levels">Impact level</a>:</th>
-        <td><span class="level level-{level}">{level}</span></td>
-    </tr>
-</table>
+<dl class="incident-meta">
+    <div>
+        <dt>Start</dt>
+        <dd>{start_date}</dd>
+    </div>
+    <div>
+        <dt>End</dt>
+        <dd>{end_date}</dd>
+    </div>
+    <div>
+        <dt>Updated</dt>
+        <dd>{updated}</dd>
+    </div>
+    <div>
+        <dt>Type</dt>
+        <dd>{type}</dd>
+    </div>
+    <div class="incident-level">
+        <dt><a href="index.html#impact-levels">Impact level</a></dt>
+        <dd><span class="level level-{level}">{level}</span></dd>
+    </div>
+</dl>
 
 <div class="incident-description">
 {description}

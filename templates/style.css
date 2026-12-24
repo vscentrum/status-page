@@ -16,7 +16,7 @@
 
 :root {
     color-scheme: light;
-    --accent: #f7941d;
+    --accent: #d96522;
     --link: #984510;
     --text: #242424;
     --muted: #595959;
@@ -153,10 +153,6 @@ h4 {
     color: var(--muted);
 }
 
-.incident-description > h4:first-child {
-    margin-top: 0;
-}
-
 .table-region {
     overflow-x: auto;
 }
@@ -225,7 +221,7 @@ tbody tr:last-child > * {
 
 .level-medium {
     background: #fff5e8;
-    border-color: var(--accent);
+    border-color: #f7941d;
     color: var(--link);
 }
 
@@ -236,7 +232,7 @@ tbody tr:last-child > * {
 }
 
 thead th a,
-.incident-meta th a {
+.incident-level a {
     color: inherit;
     text-decoration-style: dotted;
 }
@@ -278,36 +274,80 @@ thead th a,
 
 .incident {
     scroll-margin-top: 1.5rem;
+    border: 1px solid #c9c9c9;
+    border-radius: 6px;
+    overflow: hidden;
 }
 
 .incident + .incident {
-    margin-top: 1rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--border);
+    margin-top: 1.5rem;
 }
 
 .incident:target {
-    border-left: 3px solid var(--accent);
-    padding-left: 1rem;
+    border-color: var(--accent);
+}
+
+.incident-header {
+    padding: 0.7rem 1rem;
+    background: #f4f4f4;
+    border-bottom: 1px solid var(--border);
+}
+
+/* same color as a hovered row in the overview tables */
+.incident:target .incident-header {
+    background: #fff5e8;
+}
+
+.incident-header h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    overflow-wrap: anywhere;
 }
 
 .incident-meta {
-    width: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 0;
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
 }
 
-.incident-meta th,
-.incident-meta td {
-    padding: 0.1rem 0.75rem 0.1rem 0;
-    border: 0;
+.incident-meta > div {
+    min-width: 9rem;
 }
 
-.incident-meta th {
+.incident-meta > .incident-level {
+    min-width: 0;
+    margin-left: auto;
+}
+
+.incident-meta dt {
     color: var(--muted);
-    font-weight: 500;
+    font-size: 0.8rem;
+}
+
+.incident-meta dd {
+    margin: 0;
 }
 
 .incident-description {
+    padding: 0.9rem 1rem 1rem;
     overflow-wrap: anywhere;
+}
+
+/* headings in a description stay below the incident title, whatever their
+   level */
+.incident-description :is(h1, h2, h3, h4, h5, h6) {
+    margin: 1.1rem 0 0.25rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--muted);
+}
+
+.incident-description > :first-child {
+    margin-top: 0;
 }
 
 .incident-description b,
@@ -316,7 +356,7 @@ thead th a,
 }
 
 .incident-description p {
-    margin: 1.0rem 0;
+    margin: 1rem 0;
 }
 
 .incident-description > :last-child {
@@ -328,11 +368,24 @@ thead th a,
     height: auto;
 }
 
+.incident-description :not(pre) > code,
+.incident-description pre {
+    background: #ececec;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+.incident-description :not(pre) > code {
+    padding: 0.1rem 0.35rem;
+    border-radius: 6px;
+    color: #1f6f3f;
+    font-family: ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace;
+    font-size-adjust: 0.5;
+}
+
 .incident-description pre {
     overflow-x: auto;
     padding: 0.6rem 0.75rem;
-    background: var(--background);
-    border-radius: 4px;
 }
 
 .site-footer {
@@ -415,6 +468,10 @@ body.embed {
 
     .status-section {
         padding: 0.85rem;
+    }
+
+    .incident-meta > .incident-level {
+        margin-left: 0;
     }
 
     th,
