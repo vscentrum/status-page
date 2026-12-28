@@ -107,6 +107,9 @@ Dates must be written as local Europe/Brussels times without a timezone name
 or UTC offset. Timezone-qualified dates are rejected because the renderer uses
 naive local datetimes throughout.
 
+Seconds are optional: `2022-01-20 16:45` and `2022-01-20 16:45:00` are both
+accepted. The pages show dates without seconds.
+
 ## Semantics
 
 Incident level:
@@ -161,9 +164,9 @@ published, since that breaks existing links to it.
 For the services listed in `embed_services` in `config/config.yml`, a minimal
 page is rendered at `embed/<service>.html`, e.g.,
 https://status.vscentrum.be/embed/tier2_brussels.html.  It shows the current
-incidents and planned maintenance tables of the overview page, restricted to
-that service, in the same style, but without header, footer or impact level
-legend, so it can be embedded in other sites.  A table without incidents is
+incidents and planned maintenance of the overview page, restricted to that
+service, as plain tables that link to the service page, without header, footer
+or impact level legend, so it can be embedded in other sites.  A table without incidents is
 left out; if there are neither current incidents nor planned maintenance, a
 single message is shown instead, e.g., "No current incidents or planned
 maintenance for Tier-2 Brussel." (`embed_no_news_message`).  Example:

@@ -12,7 +12,7 @@ import yaml
 def format_git_date(date_str):
     return datetime.datetime.strptime(date_str, '%Y-%m-%d %H:%M:%S %z') \
             .astimezone(zoneinfo.ZoneInfo('Europe/Brussels')) \
-            .strftime('%Y-%m-%d %H:%M:%S')
+            .strftime('%Y-%m-%d %H:%M')
 
 
 def get_modification_date(file_name):
@@ -23,7 +23,7 @@ def get_modification_date(file_name):
         return format_git_date(date_str)
     else:
         mtime = pathlib.Path(file_name).stat().st_mtime
-        return datetime.datetime.fromtimestamp(mtime).strftime('%Y-%m-%d %H:%M:%S')
+        return datetime.datetime.fromtimestamp(mtime).strftime('%Y-%m-%d %H:%M')
 
 
 def get_modification_dates(dir_name):
@@ -214,6 +214,13 @@ class IncidentParser:
                     value = self._affected_aliases.get(value, value)
                 if value not in expected_values:
                     raise ValueError(f'{incident_file_name}: invalid {field} value {value}')
+        # YAML only reads a date and time with seconds as a datetime
+        for field in ('start_date', 'end_date'):
+            if isinstance(meta_data[field], str):
+                try:
+                    meta_data[field] = datetime.datetime.strptime(meta_data[field], '%Y-%m-%d %H:%M')
+                except ValueError:
+                    pass
         if not isinstance(meta_data['title'], str) or not meta_data['title'].strip():
             raise ValueError(f'{incident_file_name}: no valid title')
         if not isinstance(meta_data['start_date'], datetime.datetime):

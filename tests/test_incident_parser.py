@@ -191,3 +191,22 @@ def test_markdown_front_matter_allows_indented_delimiter_line():
 def test_affected_sequence_produces_controlled_validation_error(file_name):
     with pytest.raises(ValueError, match='affected'):
         parse_incident(file_name)
+
+
+def test_dates_without_seconds_are_accepted(tmp_path):
+    path = tmp_path / 'incident.yml'
+    path.write_text(
+        'meta_data:\n'
+        '  title: dates without seconds\n'
+        '  start_date: 2022-01-20 09:05\n'
+        '  end_date: 2022-01-21 13:00:00\n'
+        '  affected: tier2_leuven\n'
+        '  level: low\n'
+        '  planned: no\n'
+        'content: some content\n',
+        encoding='utf-8',
+    )
+    parser = make_parser()
+    parser.parse_file(path, LAST_UPDATED)
+
+    assert parser.incidents.iloc[0]['start_date'] == datetime.datetime(2022, 1, 20, 9, 5)
