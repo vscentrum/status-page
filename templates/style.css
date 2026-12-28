@@ -17,6 +17,9 @@
 :root {
     color-scheme: light;
     --accent: #d96522;
+    /* the accent mixed with white: 8% for hover, 16% for an opened incident */
+    --hover: #fcf3ed;
+    --opened: #f9e6dc;
     --link: #984510;
     --text: #242424;
     --muted: #595959;
@@ -194,7 +197,7 @@ tbody tr:last-child > * {
 }
 
 .dataframe tbody tr:hover {
-    background: #fff5e8;
+    background: var(--hover);
 }
 
 .dataframe a {
@@ -267,9 +270,12 @@ tbody tr:last-child > * {
     display: none;
 }
 
-.incident-row > summary:hover,
+.incident-row > summary:hover {
+    background: var(--hover);
+}
+
 .incident-row[open] > summary {
-    background: #fff5e8;
+    background: var(--opened);
 }
 
 .incident-row > summary:focus-visible {
@@ -449,7 +455,7 @@ thead th a,
 
 /* same color as a hovered row in the overview tables */
 .incident:target .incident-header {
-    background: #fff5e8;
+    background: var(--opened);
 }
 
 .incident-header h3 {
@@ -475,6 +481,11 @@ thead th a,
 .incident-meta > .incident-level {
     min-width: 0;
     margin-left: auto;
+}
+
+/* the badge is as tall as its line, so keep it off the label above it */
+.incident-meta > .incident-level dd {
+    margin-top: 0.15rem;
 }
 
 .incident-meta dt {
@@ -576,7 +587,7 @@ thead th a,
 }
 
 .navigation a:hover {
-    background: #fff5e8;
+    background: var(--hover);
     border-color: var(--accent);
 }
 
@@ -608,6 +619,21 @@ body.embed {
         flex: 1 0 100%;
         order: -1;
         font-size: 1rem;
+    }
+
+    /* the details below each other if there is no room, the link below them */
+    .incident-row .incident-meta {
+        flex: 1 1 100%;
+        flex-wrap: wrap;
+    }
+
+    .incident-link {
+        flex: 1 1 100%;
+        text-align: right;
+    }
+
+    .cell-level > .level {
+        margin-top: 0.15rem;
     }
 
     .cell:not(.cell-title) > .cell-label {
