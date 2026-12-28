@@ -305,6 +305,16 @@ tbody tr:last-child > * {
     min-width: 0;
 }
 
+/* dates with equal-width digits, so they line up below each other, and
+   slightly tighter, as those digits are wider */
+.cell-start_date,
+.cell-end_date,
+.cell-updated,
+.incident-meta dd {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.04em;
+}
+
 .cell-title {
     flex: 1 1 0;
     overflow-wrap: anywhere;
