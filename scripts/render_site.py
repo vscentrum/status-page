@@ -23,7 +23,7 @@ def create_overview_page(current_incidents, planned_maintenance, config, generat
                            {'overview_current': current_list,
                             'overview_planned': planned_list,
                             'generated_at_iso': generated_at.isoformat(),
-                            'generated_at': generated_at.strftime('%Y-%m-%d %H:%M:%S %Z')})
+                            'generated_at': generated_at.strftime('%Y-%m-%d %H:%M %Z')})
 
 
 def create_service_page(service, current_incidents, planned_maintenance, config, generated_at):
@@ -36,7 +36,7 @@ def create_service_page(service, current_incidents, planned_maintenance, config,
                             'current_text': current_incidents_text,
                             'planned_text': planned_maintenance_text,
                             'generated_at_iso': generated_at.isoformat(),
-                            'generated_at': generated_at.strftime('%Y-%m-%d %H:%M:%S %Z')})
+                            'generated_at': generated_at.strftime('%Y-%m-%d %H:%M %Z')})
 
 
 def create_embed_page(service, current_incidents, planned_maintenance, config):

@@ -107,6 +107,9 @@ Dates must be written as local Europe/Brussels times without a timezone name
 or UTC offset. Timezone-qualified dates are rejected because the renderer uses
 naive local datetimes throughout.
 
+Seconds are optional: `2022-01-20 16:45` and `2022-01-20 16:45:00` are both
+accepted. The pages show dates without seconds.
+
 ## Semantics
 
 Incident level:

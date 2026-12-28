@@ -252,6 +252,10 @@ def test_rendered_incidents_match_current_production_state(
     overview_html = (build_dir / 'index.html').read_text(encoding='utf-8')
     assert overview_html.count('<details class="incident-row">') == len(incidents)
     assert '<script' not in overview_html
+    # dates are shown without seconds, outside the descriptions written by hand
+    shown_text = re.sub(r'<div class="incident-description">.*?</div>|<[^>]*>', '',
+                        overview_html, flags=re.S)
+    assert not re.search(r'\d\d:\d\d:\d\d', shown_text)
 
     for service in config['embed_services']:
         expected_embed_links = {

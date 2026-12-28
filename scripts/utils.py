@@ -34,6 +34,9 @@ def select_current_incidents(incidents, date=None):
     incidents['end_date'] = incidents['end_date'].fillna(NONE_DATE)
     return incidents[(incidents.start_date <= date) & (date <= incidents.end_date)].copy()
 
+def format_date(date):
+    return date.strftime('%Y-%m-%d %H:%M') if date < NONE_DATE else NONE_DATE_STR
+
 def format_name(tech_name):
     return tech_name.replace('_', ' ').title()
 
@@ -63,15 +66,15 @@ def display_affected(input_df, display_names):
 def dataframe_to_html_table(input_df, alt_text, header_names=None):
     if len(input_df) > 0:
         df = input_df.copy()
-        df['end_date'] = df['end_date'].apply(
-            lambda x: str(x) if x < NONE_DATE else NONE_DATE_STR
-        )
+        df['end_date'] = df['end_date'].apply(format_date)
         if len(df) == 0:
             return alt_text
         sort_fields = ['end_date']
         if 'start_date' in df.columns:
             sort_fields.append('start_date')
         df = df.sort_values(sort_fields, kind='stable')
+        if 'start_date' in df.columns:
+            df['start_date'] = df['start_date'].apply(format_date)
         if 'level' in df.columns:
             df['level'] = df['level'].apply(format_level)
         format_headers(df, header_names)
@@ -82,10 +85,9 @@ def dataframe_to_html_table(input_df, alt_text, header_names=None):
 def sorted_incidents(input_df):
     '''Yield the incidents sorted by date, with the fields used in templates.'''
     df = input_df.copy()
-    df['end_date'] = df['end_date'].apply(
-        lambda x: str(x) if x < NONE_DATE else NONE_DATE_STR
-    )
+    df['end_date'] = df['end_date'].apply(format_date)
     for _, row in df.sort_values(['end_date', 'start_date'], kind='stable').iterrows():
+        row['start_date'] = format_date(row['start_date'])
         row['description'] = markdown.markdown(row['content'])
         row['type'] = 'Planned' if row['planned'] else 'Unplanned'
         yield row
